@@ -1,0 +1,52 @@
+---
+const testimonials = [
+  {
+    name: "Carlos M.",
+    role: "Cliente",
+    text: "Me aprobaron el financiamiento en menos de 24 horas. La atención en BlueMotors es excelente.",
+  },
+  {
+    name: "Ana R.",
+    role: "Cliente",
+    text: "Compré mi pasola con una inicial súper accesible. Ahora me muevo sin problemas por La Vega.",
+  },
+  {
+    name: "Luis F.",
+    role: "Cliente",
+    text: "Gran inventario y precios claros. Me ayudaron con todos los trámites sin complicaciones.",
+  },
+];
+---
+
+<section class="bg-white py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      <h2 class="text-3xl font-bold tracking-tight text-blue-950 lg:text-4xl">Lo que dicen nuestros clientes</h2>
+      <p class="mt-4 text-lg text-slate-600">Historias reales de quienes ya rodan con nosotros.</p>
+    </div>
+
+    <div class="mt-14 grid gap-8 md:grid-cols-3">
+      {testimonials.map((t, i) => (
+        <div class="reveal rounded-2xl border border-slate-100 bg-slate-50 p-8 transition hover:-translate-y-1 hover:shadow-xl" style={`transition-delay: ${i * 100}ms`}>
+          <div class="flex gap-1 text-accent">
+            {[...Array(5)].map(() => (
+              <svg viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+              </svg>
+            ))}
+          </div>
+          <p class="mt-5 text-slate-700">"{t.text}"</p>
+          <div class="mt-6 flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-950 text-sm font-bold text-white">
+              {t.name.charAt(0)}
+            </div>
+            <div>
+              <p class="font-semibold text-blue-950">{t.name}</p>
+              <p class="text-sm text-slate-500">{t.role}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import PageHero from "../components/PageHero.astro";
+import Services from "../components/Services.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+---
+
+<Layout title="Servicios" description="Servicios de BlueMotors: venta de motores y pasolas, financiamientos, trámites, taller aliado y más en La Vega, RD.">
+  <Header />
+  <main>
+    <PageHero
+      eyebrow="Nuestros servicios"
+      title="Todo lo que necesitas para rodar"
+      description="Desde la compra hasta el mantenimiento, te acompañamos en cada paso con atención personalizada."
+    />
+    <Services />
+  </main>
+  <Footer />
+  <WhatsAppButton />
+</Layout>

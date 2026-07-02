@@ -1,0 +1,29 @@
+---
+---
+
+<div id="moto-loader" aria-hidden="true">
+  <div class="track"></div>
+  <svg class="bike" width="34" height="24" viewBox="0 0 34 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="7" cy="18" r="4" stroke="currentColor" stroke-width="2" />
+    <circle cx="27" cy="18" r="4" stroke="currentColor" stroke-width="2" />
+    <path
+      d="M7 18L13 9H20M20 9L24 18M20 9L17 4H12M13 9L17 14H24M24 18H27"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+</div>
+
+<script>
+  const loader = document.getElementById("moto-loader");
+
+  document.addEventListener("astro:before-preparation", () => {
+    loader?.classList.add("active");
+  });
+
+  document.addEventListener("astro:page-load", () => {
+    loader?.classList.remove("active");
+  });
+</script>

@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import PageHero from "../components/PageHero.astro";
+import About from "../components/About.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+---
+
+<Layout title="Contacto" description="Visita BlueMotors en La Vega, República Dominicana. Dirección, teléfono, horario y redes sociales.">
+  <Header />
+  <main>
+    <PageHero
+      eyebrow="Contáctanos"
+      title="Estamos para ayudarte"
+      description="Visítanos, llámanos o escríbenos por WhatsApp. Con gusto resolveremos tus dudas."
+    />
+    <About />
+  </main>
+  <Footer />
+  <WhatsAppButton />
+</Layout>

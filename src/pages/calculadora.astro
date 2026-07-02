@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import PageHero from "../components/PageHero.astro";
+import CalculatorSection from "../components/CalculatorSection.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+---
+
+<Layout title="Calculadora de financiamiento" description="Simula tu cuota mensual de financiamiento para motores y pasolas con BlueMotors.">
+  <Header />
+  <main>
+    <PageHero
+      eyebrow="Simulador de financiamiento"
+      title="Planifica tu pago antes de visitarnos"
+      description="Ajusta el monto, plazo y tasa para conocer una cuota mensual aproximada."
+    />
+    <CalculatorSection />
+  </main>
+  <Footer />
+  <WhatsAppButton />
+</Layout>

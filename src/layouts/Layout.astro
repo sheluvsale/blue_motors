@@ -1,0 +1,73 @@
+---
+import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
+import MotoLoader from "../components/MotoLoader.astro";
+
+export interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = "BlueMotors", description = "Agencia de motores y pasolas en La Vega, República Dominicana. Financiamientos rápidos y accesibles." } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? "https://bluemotors.com.do").toString();
+---
+
+<!doctype html>
+<html lang="es-DO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/x-icon" href="/logo/logo.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/logo/logo.jpg" />
+    <title>{title} | Motores y pasolas con financiamiento</title>
+    <ClientRouter />
+  </head>
+  <body class="bg-slate-50">
+    <MotoLoader />
+    <slot />
+    <script>
+      function initSmoothAnchors() {
+        const links = document.querySelectorAll('a[href^="#"]');
+        links.forEach((link) => {
+          link.addEventListener("click", (e) => {
+            const target = document.querySelector(link.getAttribute("href")!);
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        });
+      }
+
+      function initRevealOnScroll() {
+        const items = document.querySelectorAll(".reveal:not(.in-view)");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in-view");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+        items.forEach((item) => observer.observe(item));
+      }
+
+      document.addEventListener("astro:page-load", () => {
+        initSmoothAnchors();
+        initRevealOnScroll();
+      });
+    </script>
+  </body>
+</html>

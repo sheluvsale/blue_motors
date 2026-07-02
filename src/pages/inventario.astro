@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import PageHero from "../components/PageHero.astro";
+import InventoryPreview from "../components/InventoryPreview.astro";
+import Footer from "../components/Footer.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+---
+
+<Layout title="Inventario" description="Explora el inventario de motores, pasolas y scooters disponibles en BlueMotors con precios y financiamiento.">
+  <Header />
+  <main>
+    <PageHero
+      eyebrow="Inventario disponible"
+      title="Encuentra tu próxima moto o pasola"
+      description="Filtra por categoría, compara precios y consulta directamente por WhatsApp."
+    />
+    <InventoryPreview />
+  </main>
+  <Footer />
+  <WhatsAppButton />
+</Layout>

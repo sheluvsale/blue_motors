@@ -1,0 +1,65 @@
+---
+import { Bike, DollarSign, FileCheck, Wrench, ShieldCheck, Clock } from "lucide-react";
+
+const services = [
+  {
+    icon: Bike,
+    title: "Venta de motores y pasolas",
+    desc: "Inventario nuevo y usado de las principales marcas, revisado y listo para la calle.",
+  },
+  {
+    icon: DollarSign,
+    title: "Financiamientos flexibles",
+    desc: "Planes de pago adaptados a tu presupuesto con cuotas fijas y sin sorpresas.",
+  },
+  {
+    icon: FileCheck,
+    title: "Trámites rápidos",
+    desc: "Te ayudamos con la documentación, transferencia y gestión de crédito en menos pasos.",
+  },
+  {
+    icon: Wrench,
+    title: "Taller aliado",
+    desc: "Mantenimiento preventivo y correctivo con repuestos originales y técnicos certificados.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Seguro y garantía",
+    desc: "Opciones de seguro y garantía extendida para proteger tu inversión desde el primer día.",
+  },
+  {
+    icon: Clock,
+    title: "Atención ágil",
+    desc: "Horario de lunes a viernes de 8:00 a 12:00 y de 2:00 a 6:00. Te respondemos el mismo día.",
+  },
+];
+---
+
+<section id="servicios" class="bg-white py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      <h2 class="text-3xl font-bold tracking-tight text-blue-950 lg:text-4xl">Servicios pensados para rodar</h2>
+      <p class="mt-4 text-lg text-slate-600">
+        Más que una agencia, somos tu aliado para comprar, financiar y cuidar tu motor o pasola.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((service, i) => {
+        const Icon = service.icon;
+        return (
+          <div
+            class="reveal group rounded-2xl border border-slate-100 bg-slate-50 p-6 transition hover:-translate-y-1 hover:shadow-xl"
+            style={`transition-delay: ${i * 80}ms`}
+          >
+            <div class="inline-flex rounded-xl bg-blue-950 p-3 text-accent transition group-hover:bg-blue-700 group-hover:scale-110">
+              <Icon size={24} />
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-blue-950">{service.title}</h3>
+            <p class="mt-2 text-slate-600">{service.desc}</p>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

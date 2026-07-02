@@ -1,0 +1,95 @@
+---
+import { Menu, X, Phone, MapPin } from "lucide-react";
+
+const nav = [
+  { label: "Inicio", href: "/" },
+  { label: "Servicios", href: "/servicios" },
+  { label: "Inventario", href: "/inventario" },
+  { label: "Calculadora", href: "/calculadora" },
+  { label: "Contacto", href: "/contacto" },
+];
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) => (href === "/" ? currentPath === "/" : currentPath.startsWith(href));
+---
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-blue-950/95 backdrop-blur supports-backdrop-filter:bg-blue-950/80">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 lg:px-8">
+    <a href="/" class="flex items-center gap-3">
+      <img src="/logo/logo.jpg" alt="BlueMotors logo" class="h-12 w-12 rounded-full object-cover" />
+      <span class="text-lg font-bold text-white">BlueMotors</span>
+    </a>
+
+    <nav class="hidden items-center gap-8 lg:flex">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          class={`relative text-sm font-medium transition hover:text-white ${isActive(item.href) ? "text-white" : "text-slate-200"}`}
+        >
+          {item.label}
+          {isActive(item.href) && <span class="absolute -bottom-1.5 left-0 h-0.5 w-full rounded-full bg-accent" />}
+        </a>
+      ))}
+      <a
+        href="https://wa.me/18092429549?text=Hola%20BlueMotors%2C%20quiero%20saber%20más%20sobre%20sus%20financiamientos"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-blue-950 transition hover:scale-105 hover:bg-amber-400"
+      >
+        <Phone size={16} />
+        WhatsApp
+      </a>
+    </nav>
+
+    <button id="menu-btn" class="rounded-lg p-2 text-white lg:hidden" aria-label="Abrir menú">
+      <Menu id="menu-open" size={24} />
+      <X id="menu-close" className="hidden" size={24} />
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-white/10 bg-blue-950 px-4 py-4 lg:hidden">
+    <nav class="flex flex-col gap-4">
+      {nav.map((item) => (
+        <a href={item.href} class="text-base font-medium text-slate-200 hover:text-white">
+          {item.label}
+        </a>
+      ))}
+      <a
+        href="https://wa.me/18092429549?text=Hola%20BlueMotors%2C%20quiero%20saber%20más%20sobre%20sus%20financiamientos"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-blue-950"
+      >
+        <Phone size={16} />
+        Escríbenos por WhatsApp
+      </a>
+      <div class="flex items-center gap-2 text-sm text-slate-300">
+        <MapPin size={16} />
+        Av. Pedro A. Rivera km 0, La Vega, RD
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  const openIcon = document.getElementById("menu-open");
+  const closeIcon = document.getElementById("menu-close");
+
+  if (btn && menu && openIcon && closeIcon) {
+    btn.addEventListener("click", () => {
+      menu.classList.toggle("hidden");
+      openIcon.classList.toggle("hidden");
+      closeIcon.classList.toggle("hidden");
+    });
+
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menu.classList.add("hidden");
+        openIcon.classList.remove("hidden");
+        closeIcon.classList.add("hidden");
+      });
+    });
+  }
+</script>

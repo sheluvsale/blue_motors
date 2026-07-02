@@ -1,0 +1,81 @@
+---
+import { MapPin, Phone, Clock } from "lucide-react";
+---
+
+<section id="contacto" class="bg-slate-50 py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="grid items-start gap-12 lg:grid-cols-2">
+      <div class="space-y-8">
+        <div>
+          <h2 class="text-3xl font-bold tracking-tight text-blue-950 lg:text-4xl">Visítanos en La Vega</h2>
+          <p class="mt-4 text-lg text-slate-600">
+            BlueMotors es una agencia de motores y pasolas ubicada en Av. Pedro A. Rivera km 0. Ofrecemos financiamientos generales y atención personalizada para que compres con confianza.
+          </p>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div class="reveal flex items-start gap-4 rounded-2xl bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg" style="transition-delay: 0ms">
+            <div class="rounded-lg bg-blue-950 p-2 text-accent">
+              <MapPin size={20} />
+            </div>
+            <div>
+              <p class="font-semibold text-blue-950">Dirección</p>
+              <p class="text-sm text-slate-600">Av. Pedro A. Rivera km 0, La Vega, República Dominicana 41000</p>
+            </div>
+          </div>
+          <div class="reveal flex items-start gap-4 rounded-2xl bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg" style="transition-delay: 90ms">
+            <div class="rounded-lg bg-blue-950 p-2 text-accent">
+              <Phone size={20} />
+            </div>
+            <div>
+              <p class="font-semibold text-blue-950">Teléfono</p>
+              <p class="text-sm text-slate-600">(809) 242-9549</p>
+            </div>
+          </div>
+          <div class="reveal flex items-start gap-4 rounded-2xl bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg" style="transition-delay: 180ms">
+            <div class="rounded-lg bg-blue-950 p-2 text-accent">
+              <Clock size={20} />
+            </div>
+            <div>
+              <p class="font-semibold text-blue-950">Horario</p>
+              <p class="text-sm text-slate-600">Lun - Vie: 8:00 a 12:00 / 2:00 a 6:00</p>
+            </div>
+          </div>
+          <div class="reveal flex items-start gap-4 rounded-2xl bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg" style="transition-delay: 270ms">
+            <div class="rounded-lg bg-blue-950 p-2 text-accent">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+              </svg>
+            </div>
+            <div>
+              <p class="font-semibold text-blue-950">Instagram</p>
+              <a href="https://instagram.com/bluebhmotors" target="_blank" rel="noopener noreferrer" class="text-sm text-blue-700 hover:underline">
+                @bluebhmotors
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl" style="transition-delay: 120ms">
+        <div class="aspect-video bg-slate-100 p-6">
+          <iframe
+            title="Ubicación BlueMotors"
+            class="h-full w-full rounded-2xl"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.0!2d-70.55!3d19.22!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDEzJzEyLjAiTiA3MMKwMzMnMDAuMCJX!5e0!3m2!1ses!2sdo!4v1700000000000"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+        <div class="p-6">
+          <p class="font-semibold text-blue-950">¿Cómo llegar?</p>
+          <p class="mt-1 text-sm text-slate-600">
+            Estamos en la Avenida Pedro A. Rivera, kilómetro 0, en La Vega. Pregunta por BlueMotors.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

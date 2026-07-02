@@ -1,0 +1,49 @@
+---
+import VehicleFilter from "./VehicleFilter";
+import { vehicles, formatCurrency } from "../data/vehicles";
+
+const featured = vehicles.filter((v) => v.featured);
+---
+
+<section id="inventario" class="bg-slate-50 py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 lg:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      <h2 class="text-3xl font-bold tracking-tight text-blue-950 lg:text-4xl">Inventario destacado</h2>
+      <p class="mt-4 text-lg text-slate-600">
+        Motos, pasolas y scooters disponibles. Filtra por categoría o busca el modelo que te gusta.
+      </p>
+    </div>
+
+    <div class="mt-6 hidden lg:mt-10 lg:grid lg:grid-cols-4 lg:gap-6">
+      {featured.map((v, i) => (
+        <div class="reveal overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl" style={`transition-delay: ${i * 90}ms`}>
+          <div class="flex aspect-4/3 items-center justify-center bg-linear-to-br from-slate-100 to-slate-200 text-slate-400">
+            <span class="text-sm font-medium">{v.category}</span>
+          </div>
+          <div class="p-5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-semibold text-blue-950">{v.name}</h3>
+              <span class="rounded-full bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700">{v.year}</span>
+            </div>
+            <p class="mt-1 text-sm text-slate-500">Desde {formatCurrency(v.downPayment)} de inicial</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="text-lg font-bold text-blue-950">{formatCurrency(v.price)}</span>
+              <a
+                href={`https://wa.me/18092429549?text=Hola%20BlueMotors%2C%20me%20interesa%20la%20${encodeURIComponent(v.name)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-full bg-accent px-3 py-1.5 text-sm font-semibold text-blue-950 transition hover:bg-amber-400"
+              >
+                Consultar
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-10 lg:mt-14">
+      <VehicleFilter client:load />
+    </div>
+  </div>
+</section>
